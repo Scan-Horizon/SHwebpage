@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <script>
+        // Page d'aiguillage : envoie chaque visiteur vers /fr/ ou /en/ selon la langue du navigateur.
+        // Les anciens liens de l'app et des e-mails (#privacy, #terms, #legal, #delete) vont
+        // directement a la page legale correspondante.
+        (function () {
+            var pages = {
+                fr: { privacy: "/fr/confidentialite/", terms: "/fr/cgu/", legal: "/fr/mentions-legales/", delete: "/fr/supprimer-mes-donnees/" },
+                en: { privacy: "/en/privacy/", terms: "/en/terms/", legal: "/en/legal-notice/", delete: "/en/delete-my-data/" }
+            };
+            var lang = (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+            var legal = pages[lang][window.location.hash.slice(1)];
+            window.location.replace(legal || ("/" + lang + "/" + window.location.search + window.location.hash));
+        })();
+    </script>
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=/fr/">
+    </noscript>
+
+    <meta name="description" content="ScanHorizon is an augmented reality flight tracking app and innovative aviation game. Identify planes in the sky with live ADS-B tracker data, unlock aircraft cards, and build your virtual hangar app collection.">
+    <meta name="keywords" content="augmented reality flight tracking, identify planes in the sky, aircraft card collection, virtual hangar app, live ADS-B tracker, ScanHorizon, innovative aviation game, PlaneFinder API, point and scan aviation">
+    <meta name="author" content="SAS SCAN HORIZON">
+    <meta name="application-name" content="ScanHorizon">
+    <meta name="apple-mobile-web-app-title" content="ScanHorizon">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="theme-color" content="#050a15">
+    <link rel="canonical" href="https://scan-horizon.com/">
+    <link rel="alternate" hreflang="fr" href="https://scan-horizon.com/fr/">
+    <link rel="alternate" hreflang="en" href="https://scan-horizon.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://scan-horizon.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://scan-horizon.com/">
+    <meta property="og:title" content="ScanHorizon !">
+    <meta property="og:description" content="Point your phone at aircraft to identify planes in the sky using geolocation, compass direction, and live ADS-B data. Unlock aircraft cards and grow your virtual hangar.">
+    <meta property="og:image" content="https://scan-horizon.com/Fav2.jpg">
+    <meta property="og:site_name" content="ScanHorizon">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ScanHorizon !">
+    <meta name="twitter:description" content="Identify planes in the sky with a live ADS-B tracker, unlock aircraft cards, and collect them in your virtual hangar app.">
+    <meta name="twitter:image" content="https://scan-horizon.com/Fav2.jpg">
+
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <title>ScanHorizon !</title>
+
+    <style>
+        html, body { margin: 0; min-height: 100%; background: #050a15; color: #ffffff; }
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            display: grid; place-items: center; min-height: 100vh;
+            padding: 0 16px; box-sizing: border-box; text-align: center;
+        }
+        img { width: 96px; height: 96px; }
+        p { color: #b0c4de; margin: 1rem 0 1.4rem; }
+        nav { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        a {
+            color: #38b6ff; text-decoration: none; font-family: monospace; font-weight: bold;
+            border: 1px solid rgba(56, 182, 255, 0.4); border-radius: 999px; padding: 10px 18px;
+        }
+        a:hover, a:focus-visible { background: rgba(56, 182, 255, 0.12); outline: none; }
+    </style>
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "ScanHorizon",
+            "url": "https://scan-horizon.com/",
+            "operatingSystem": "iOS, Android",
+            "applicationCategory": "GameApplication, TravelApplication",
+            "applicationSubCategory": "Flight Tracking, Augmented Reality, Card Collecting Game",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            },
+            "description": "ScanHorizon revolutionizes flight tracking with a gamified Augmented Reality experience. Point your smartphone at any aircraft, in the sky or parked at the airport: the app cross-references your location and orientation with live ADS-B data to identify the plane. Unlock unique aircraft cards and collect them in your personal virtual hangar.",
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": "70",
+                "bestRating": "5",
+                "worstRating": "1"
+            },
+            "interactionStatistic": {
+                "@type": "InteractionCounter",
+                "interactionType": "https://schema.org/DownloadAction",
+                "userInteractionCount": 3000
+            },
+            "featureList": [
+                "Real-time flight tracking via live ADS-B and PlaneFinder data stream",
+                "Directional pointing-based aircraft identification, in flight and on the ground (airports, museums)",
+                "Aviation card collecting gamification system",
+                "Personalized virtual hangar management"
+            ],
+            "keywords": "augmented reality flight tracking, identify planes in the sky, aircraft card collection, virtual hangar app, live ADS-B tracker, ScanHorizon, innovative aviation game",
+            "publisher": {
+                "@type": "Organization",
+                "name": "SAS SCAN HORIZON",
+                "url": "https://scan-horizon.com/"
+            },
+            "author": {
+                "@type": "Organization",
+                "name": "SAS SCAN HORIZON",
+                "url": "https://scan-horizon.com/"
+            }
+        }
+        </script>
+</head>
+<body>
+    <main>
+        <img src="/logo.webp" alt="ScanHorizon" width="160" height="160">
+        <p>Scanne le ciel, capture chaque avion. / Scan the sky, unlock every aircraft.</p>
+        <nav aria-label="Langue / Language">
+            <a href="/fr/" hreflang="fr">Français</a>
+            <a href="/en/" hreflang="en">English</a>
+        </nav>
+    </main>
+</body>
+</html>

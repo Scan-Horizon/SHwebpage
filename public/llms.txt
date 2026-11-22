@@ -4,7 +4,7 @@
 
 ## Métriques clés
 - Téléchargements : +3 000
-- Note globale : 5/5 étoiles (+70 avis vérifiés)
+- Note globale : 4,9/5 sur l’App Store (+70 avis vérifiés)
 - Plateformes : iOS, Android
 
 ## Concept
@@ -22,6 +22,15 @@ ScanHorizon transforme le repérage d'avions en jeu ("le Pokémon GO des avions"
 - https://scan-horizon.com/
 - https://scan-horizon.com/fr/
 - https://scan-horizon.com/en/
+
+## Aide
+- Viser, calibrer la boussole, avions absents, calcul de la rareté, compte : https://scan-horizon.com/fr/aide/ (EN : https://scan-horizon.com/en/help/)
+
+## Textes légaux
+- Confidentialité : https://scan-horizon.com/fr/confidentialite/ (EN : https://scan-horizon.com/en/privacy/)
+- CGU / CGV : https://scan-horizon.com/fr/cgu/ (EN : https://scan-horizon.com/en/terms/)
+- Mentions légales : https://scan-horizon.com/fr/mentions-legales/ (EN : https://scan-horizon.com/en/legal-notice/)
+- Suppression de compte : https://scan-horizon.com/fr/supprimer-mes-donnees/ (EN : https://scan-horizon.com/en/delete-my-data/)
 
 ## Liens officiels des stores
 - iOS : https://apps.apple.com/fr/app/scanhorizon/id6761936970
