@@ -3,7 +3,7 @@
 // et affiche les deux badges sur ordinateur (cible du QR code de l'accueil).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreBadges from './StoreBadges.astro';
-import { STORE_LINKS, type Lang } from '../data/site';
+import { storeLink, type Lang } from '../data/site';
 
 interface Props {
   lang: Lang;
@@ -12,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 const other = fr ? '/en/download/' : '/fr/telecharger/';
-const stores = { ios: STORE_LINKS.ios, android: STORE_LINKS.android };
+const stores = { ios: storeLink('ios', 'download'), android: storeLink('android', 'download') };
 ---
 
 <BaseLayout
@@ -42,7 +42,7 @@ const stores = { ios: STORE_LINKS.ios, android: STORE_LINKS.android };
           : 'Free, with in-app purchases. Pick your store:'
       }
     </p>
-    <StoreBadges />
+    <StoreBadges placement="download" lang={lang} />
     <p class="more">
       <a href={fr ? '/fr/' : '/en/'}>{fr ? "Découvrir l'app" : 'Discover the app'}</a>
     </p>

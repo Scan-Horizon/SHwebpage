@@ -1,0 +1,69 @@
+---
+// Une capture de l'app dans un cadre de telephone sobre (bord sombre, pas de reflet).
+// Les captures sont rendues avec le vrai code de l'app (test Flutter du depot
+// ScanHorizon_Frontend, voir README « Captures de l'app ») : public/img/app/
+// <nom>-<langue>-<largeur>.webp, en 360 et 720 px de large (390 x 844 points).
+import type { Lang } from '../../data/site';
+
+interface Props {
+  name: 'scan' | 'hangar' | 'tour';
+  lang: Lang;
+  alt: string;
+  caption?: string;
+  /** Capture du premier ecran : chargee tout de suite. */
+  eager?: boolean;
+}
+
+const { name, lang, alt, caption, eager = false } = Astro.props;
+const base = `/img/app/${name}-${lang}`;
+---
+
+<figure class="phone-shot">
+  <div class="phone">
+    <img
+      src={`${base}-360.webp`}
+      srcset={`${base}-360.webp 360w, ${base}-720.webp 720w`}
+      sizes="(max-width: 600px) 72vw, 320px"
+      width="360"
+      height="779"
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : undefined}
+      decoding="async"
+    />
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .phone-shot {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: var(--s-4);
+  }
+
+  .phone {
+    width: min(320px, 72vw);
+    padding: 9px;
+    border-radius: 46px;
+    background: #0b0f17;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+  }
+
+  .phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 37px;
+  }
+
+  figcaption {
+    max-width: 30ch;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--c-ink-faint);
+  }
+</style>

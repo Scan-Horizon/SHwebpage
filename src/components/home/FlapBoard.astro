@@ -156,19 +156,35 @@ const hiddenLead = tiles - String(buildValue).length;
 
     const setLive = (on: boolean) => board.classList.toggle('is-live', on);
 
-    // Allumage : palettes blanches, puis chute sur le dernier chiffre connu.
-    const known = readCache() ?? Number(board.dataset.known);
+    // Allumage : palettes blanches. Le chiffre en direct a 1,2 s pour arriver ;
+    // sinon les palettes tombent sur le dernier chiffre connu (cache du
+    // navigateur, ou valeur lue a la mise en ligne). On evite ainsi de montrer
+    // un ancien chiffre qui saute une seconde plus tard.
+    const known = Math.max(readCache() ?? 0, Number(board.dataset.known) || 0);
     flaps.forEach((f) => f.set(' '));
-    show(known, true);
+    let shown = false;
+    const fallbackTimer = window.setTimeout(() => {
+      if (!shown && known > 0) {
+        shown = true;
+        show(known, true);
+      }
+    }, 1200);
 
     async function refresh() {
       try {
         const n = await loadCount();
         writeCache(n);
         setLive(true);
-        if (n !== current) show(n, true);
+        window.clearTimeout(fallbackTimer);
+        if (!shown || n !== current) show(n, true);
+        shown = true;
       } catch {
         setLive(false);
+        if (!shown && known > 0) {
+          window.clearTimeout(fallbackTimer);
+          shown = true;
+          show(known, true);
+        }
       }
     }
 

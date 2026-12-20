@@ -60,6 +60,13 @@ const fullTitle = `${title} | ScanHorizon`;
       try {
         if (localStorage.getItem('sh-nvg') === '1') document.documentElement.classList.add('nvg');
       } catch (e) {}
+      // Telephone : un seul badge de store, celui du telephone (StoreBadges).
+      (function () {
+        var ua = navigator.userAgent || '';
+        var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (ios) document.documentElement.dataset.os = 'ios';
+        else if (/Android/i.test(ua)) document.documentElement.dataset.os = 'android';
+      })();
     </script>
     <slot name="head" />
   </head>

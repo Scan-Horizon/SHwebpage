@@ -11,6 +11,32 @@ export const STORE_LINKS = {
   android: 'https://play.google.com/store/apps/details?id=com.app.flighttracktest',
 };
 
+/**
+ * Jeton fournisseur App Store Connect (`pt=`), lu dans un lien de campagne genere
+ * par App Store Connect (Analytics > Acquisition > Campaigns). Vide : les liens
+ * App Store partent sans code de campagne. Ce n'est pas un secret (il figure
+ * dans tous les liens de campagne publics).
+ */
+export const APP_STORE_PROVIDER_TOKEN = '';
+
+/**
+ * Emplacement d'un bouton de store sur le site, repris tel quel dans les codes de
+ * campagne : App Store Connect (`ct=site_<emplacement>`) et Google Play Console
+ * (`utm_campaign=<emplacement>`). Ne jamais renommer une valeur : les rapports
+ * des stores comparent les periodes par ce nom.
+ */
+export type StorePlacement = 'hero' | 'cta' | 'footer' | 'download';
+
+/** Lien de store avec son code de campagne, pour savoir quel bouton fait installer. */
+export function storeLink(store: 'ios' | 'android', placement: StorePlacement): string {
+  if (store === 'android') {
+    const referrer = `utm_source=scan-horizon.com&utm_medium=site&utm_campaign=${placement}`;
+    return `${STORE_LINKS.android}&referrer=${encodeURIComponent(referrer)}`;
+  }
+  if (!APP_STORE_PROVIDER_TOKEN) return STORE_LINKS.ios;
+  return `${STORE_LINKS.ios}?pt=${APP_STORE_PROVIDER_TOKEN}&ct=site_${placement}&mt=8`;
+}
+
 export const CONTACT_EMAIL = 'contact@scan-horizon.com';
 export const DELETION_FORM_URL = 'https://forms.gle/rJrmhro8WhCAsTFM9';
 
