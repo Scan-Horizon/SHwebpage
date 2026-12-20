@@ -63,7 +63,7 @@ export const OPERATORS: Record<string, Operator> = {
 export const CARD_OPERATORS: Record<string, string[]> = {
   common: ['aerolis', 'nordvik', 'solanor', 'cielmar', 'ventoria', 'orizon', 'calypsa', 'brisaero'],
   frequent: ['nordvik', 'altair', 'cielmar', 'orizon', 'ventoria'],
-  rare: ['heliazur', 'offshore'],
-  epic: ['solanor', 'altair', 'calypsa'],
+  rare: ['solanor', 'altair', 'calypsa'],
+  epic: ['heliazur', 'offshore'],
   legendary: ['escadron'],
 };

@@ -12,14 +12,20 @@ interface Props {
   caption?: string;
   /** Capture du premier ecran : chargee tout de suite. */
   eager?: boolean;
+  /**
+   * Part de la hauteur de l'ecran montree (0 a 1), depuis le haut : le bas du
+   * telephone s'efface. Pour un ecran dont le bas est vide.
+   */
+  crop?: number;
 }
 
-const { name, lang, alt, caption, eager = false } = Astro.props;
+const { name, lang, alt, caption, eager = false, crop } = Astro.props;
+const ratio = crop ? `390 / ${Math.round(844 * crop)}` : undefined;
 const base = `/img/app/${name}-${lang}`;
 ---
 
 <figure class="phone-shot">
-  <div class="phone">
+  <div class:list={['phone', { cropped: crop }]} style={ratio ? `--crop-ratio: ${ratio}` : undefined}>
     <img
       src={`${base}-360.webp`}
       srcset={`${base}-360.webp 360w, ${base}-720.webp 720w`}
@@ -57,6 +63,22 @@ const base = `/img/app/${name}-${lang}`;
     width: 100%;
     height: auto;
     border-radius: 37px;
+  }
+
+  /* Ecran coupe : l'image garde sa largeur et se cale en haut, le bas s'efface. */
+  .phone.cropped {
+    padding-bottom: 0;
+    border-bottom: 0;
+    border-radius: 46px 46px 0 0;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent);
+    mask-image: linear-gradient(180deg, #000 72%, transparent);
+  }
+
+  .phone.cropped img {
+    aspect-ratio: var(--crop-ratio);
+    object-fit: cover;
+    object-position: top;
+    border-radius: 37px 37px 0 0;
   }
 
   figcaption {

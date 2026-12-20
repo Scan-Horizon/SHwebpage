@@ -6,17 +6,22 @@ import type { Lang } from './site';
 
 export interface CardData {
   key: 'common' | 'frequent' | 'rare' | 'epic' | 'legendary';
-  img: string;
   aircraft: string;
   color: string;
 }
 
+/**
+ * Image de la fiche d'une carte, rendue avec le code de l'app dans la langue de la
+ * page (voir README « Captures de l'app ») : 560 x 770 px.
+ */
+export const cardImg = (key: CardData['key'], lang: Lang) => `/img/cards/${key}-${lang}.webp`;
+
 export const CARDS: CardData[] = [
-  { key: 'common', img: '/common.webp', aircraft: 'Airbus A320', color: 'var(--c-rarity-common)' },
-  { key: 'frequent', img: '/frequent.webp', aircraft: 'Boeing 747-400', color: 'var(--c-rarity-frequent)' },
-  { key: 'rare', img: '/rare.webp', aircraft: 'Airbus A300-600', color: 'var(--c-rarity-rare)' },
-  { key: 'epic', img: '/epic.webp', aircraft: 'Aérospatiale AS332 Super Puma', color: 'var(--c-rarity-epic)' },
-  { key: 'legendary', img: '/legendary.webp', aircraft: 'Dassault Rafale', color: 'var(--c-rarity-legendary)' },
+  { key: 'common', aircraft: 'Airbus A320', color: 'var(--c-rarity-common)' },
+  { key: 'frequent', aircraft: 'Boeing 747-400', color: 'var(--c-rarity-frequent)' },
+  { key: 'rare', aircraft: 'Airbus A300-600', color: 'var(--c-rarity-rare)' },
+  { key: 'epic', aircraft: 'Aérospatiale AS332 Super Puma', color: 'var(--c-rarity-epic)' },
+  { key: 'legendary', aircraft: 'Dassault Rafale', color: 'var(--c-rarity-legendary)' },
 ];
 
 export const HOME = {

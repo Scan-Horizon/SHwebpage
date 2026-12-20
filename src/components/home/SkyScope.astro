@@ -10,7 +10,7 @@
 // carre de 100 x 100 ; le script les copie pour chaque avion.
 // Les etapes Vise / Scanne / Collectionne de la page suivent la demo
 // (elements [data-demo-step] du document).
-import { CARDS, HOME } from '../../data/home';
+import { CARDS, HOME, cardImg } from '../../data/home';
 import type { Lang } from '../../data/site';
 
 interface Props {
@@ -20,7 +20,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = HOME[lang].hero.demo;
 const rarities = HOME[lang].collection.rarities;
-const cards = CARDS.map((c) => ({ key: c.key, img: c.img, aircraft: c.aircraft, label: rarities[c.key], color: c.color }));
+const cards = CARDS.map((c) => ({ key: c.key, img: cardImg(c.key, lang), aircraft: c.aircraft, label: rarities[c.key], color: c.color }));
 
 // Geometrie de l'instrument (unites du viewBox 600 x 600).
 const C = 300;
