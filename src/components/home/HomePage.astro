@@ -1,8 +1,9 @@
 ---
-// Accueil (FR et EN). Tout en haut, le compteur en tableau d'aeroport a palettes,
-// sur toute la largeur ; puis la demo du scanner (on scanne pour de vrai). Ensuite
-// le carrousel 3D, le globe des clans et la carte Business Class, reprise de l'app ;
-// le reste reste sobre.
+// Accueil (FR et EN), 7 sections : compteur en tableau a palettes ; heros avec la
+// vraie page scan de l'app ; essai du scan (demo) ; collection (carrousel 3D et vrai
+// Hangar, seule section pleine largeur) ; missions et clans (vraie Tour, globe) ;
+// avis et mot des fondateurs ; Business Class ; telecharger. Les captures de l'app
+// (PhoneShot) sont rendues avec le code de l'app, voir README « Captures de l'app ».
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StoreBadges from '../StoreBadges.astro';
 import FlapBoard from './FlapBoard.astro';
@@ -10,8 +11,9 @@ import SkyScope from './SkyScope.astro';
 import CardCarousel from './CardCarousel.astro';
 import Globe from './Globe.astro';
 import BusinessCard from './BusinessCard.astro';
+import PhoneShot from './PhoneShot.astro';
 import { HOME } from '../../data/home';
-import { LEGAL_ORDER, LEGAL_PAGES, homePath, type Lang } from '../../data/site';
+import { CONTACT_EMAIL, LEGAL_ORDER, LEGAL_PAGES, homePath, type Lang } from '../../data/site';
 
 interface Props {
   lang: Lang;
@@ -58,109 +60,103 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Heros : la demo du scanner, avec les trois gestes qui s'allument au fil du scan -->
+  <!-- Heros : la vraie page scan de l'app -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>{t.hero.h1}</h1>
         <p class="lead">{t.hero.lead}</p>
-        <StoreBadges />
+        <StoreBadges placement="hero" lang={lang} />
         <p class="rating">
           <span class="stars" aria-hidden="true"
             ><span class="stars-fill" style="width: 98%">★★★★★</span>★★★★★</span
           >
-          {t.hero.rating}
+          {t.hero.rating}<span class="rating-count"> · {t.hero.ratingCount}</span>
         </p>
       </div>
-      <div class="hero-demo">
-        <SkyScope lang={lang} />
-      </div>
-      <ol class="hero-steps" aria-label={t.steps.h2}>
-        {
-          t.steps.items.map((s, i) => (
-            <li data-demo-step={i + 1} class:list={[{ 'is-active': i === 0 }]}>
-              <span class="step-num" aria-hidden="true">{i + 1}</span>
-              <span class="step-body">
-                <strong>{s.title}</strong>
-                <span>{s.text}</span>
-              </span>
-            </li>
-          ))
-        }
-      </ol>
+      <PhoneShot name="scan" lang={lang} alt={t.hero.shotAlt} eager />
     </div>
   </section>
 
-  <!-- Collection : le carrousel 3D -->
+  <!-- Essai : la demo du scanner, avec les trois gestes qui s'allument au fil du scan -->
+  <section id="essai" class="try" aria-labelledby="try-title">
+    <div class="wrap try-grid">
+      <div class="try-copy">
+        <h2 id="try-title">{t.tryIt.h2}</h2>
+        <p>{t.tryIt.text}</p>
+        <ol class="hero-steps" aria-label={t.steps.h2}>
+          {
+            t.steps.items.map((s, i) => (
+              <li data-demo-step={i + 1} class:list={[{ 'is-active': i === 0 }]}>
+                <span class="step-num" aria-hidden="true">{i + 1}</span>
+                <span class="step-body">
+                  <strong>{s.title}</strong>
+                  <span>{s.text}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="try-demo">
+        <SkyScope lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection : la seule section pleine largeur, carrousel et vrai Hangar -->
   <section id="collection" class="collection" aria-labelledby="collection-title">
-    <div class="wrap split">
-      <div class="split-copy">
+    <div class="wrap">
+      <div class="collection-head">
         <h2 id="collection-title">{t.collection.h2}</h2>
         {t.collection.text.map((p) => <p>{p}</p>)}
       </div>
-      <CardCarousel lang={lang} />
+      <div class="collection-grid">
+        <CardCarousel lang={lang} />
+        <PhoneShot name="hangar" lang={lang} alt={t.collection.shotAlt} caption={t.collection.shotCaption} />
+      </div>
     </div>
   </section>
 
-  <!-- Progression -->
-  <section class="progression" aria-labelledby="progression-title">
-    <div class="wrap">
-      <div class="narrow">
-        <h2 id="progression-title">{t.progression.h2}</h2>
+  <!-- Missions, niveaux et clans -->
+  <section id="clans" class="airport" aria-labelledby="airport-title">
+    <div class="wrap airport-grid">
+      <div class="airport-copy">
+        <h2 id="airport-title">{t.progression.h2}</h2>
         <p>{t.progression.text}</p>
-      </div>
-      <ol class="levels">
-        {
-          Array.from({ length: 10 }, (_, i) => i + 1).map((level) => {
-            const unlock = t.progression.unlocks.find((u) => u.level === level);
-            return (
-              <li class:list={[{ unlock: !!unlock }]}>
+        <ol class="unlocks">
+          {
+            t.progression.unlocks.map((u) => (
+              <li>
                 <span class="lvl">
                   <span class="visually-hidden">{t.progression.levelWord} </span>
-                  {level}
+                  {u.level}
                 </span>
-                {unlock && <span class="what">{unlock.label}</span>}
+                <span class="what">{u.label}</span>
               </li>
-            );
-          })
-        }
-      </ol>
-      <p class="weekly">{t.progression.weekly}</p>
-    </div>
-  </section>
-
-  <!-- Clans -->
-  <section id="clans" class="clans" aria-labelledby="clans-title">
-    <div class="wrap split reverse">
-      <div class="split-copy">
-        <h2 id="clans-title">{t.clans.h2}</h2>
+            ))
+          }
+        </ol>
+        <h3>{t.clans.h2}</h3>
         <p>{t.clans.text}</p>
+        <Globe label={t.clans.globeLabel} hint={t.clans.globeHint} />
       </div>
-      <Globe label={t.clans.globeLabel} hint={t.clans.globeHint} />
+      <PhoneShot name="tour" lang={lang} alt={t.progression.shotAlt} caption={t.progression.shotCaption} crop={0.66} />
     </div>
   </section>
 
-  <!-- Le reste de l'app -->
-  <section class="features" aria-labelledby="features-title">
-    <div class="wrap">
-      <h2 id="features-title">{t.features.h2}</h2>
-      <dl class="feature-list">
-        {
-          t.features.items.map((f) => (
-            <div>
-              <dt>{f.title}</dt>
-              <dd>{f.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <!-- Avis -->
+  <!-- Avis et mot des fondateurs -->
   <section class="reviews" aria-labelledby="reviews-title">
     <div class="wrap">
-      <h2 id="reviews-title">{t.reviews.h2}</h2>
+      <div class="reviews-head">
+        <h2 id="reviews-title">{t.reviews.h2}</h2>
+        <p class="reviews-rating">
+          <span class="stars" aria-hidden="true"
+            ><span class="stars-fill" style="width: 98%">★★★★★</span>★★★★★</span
+          >
+          {t.hero.rating} · {t.hero.ratingCount}
+        </p>
+      </div>
       <div class="quotes">
         {
           t.reviews.items.map((r) => (
@@ -169,12 +165,20 @@ const jsonLd = {
                 <p>{r.quote}</p>
               </blockquote>
               <figcaption>
-                {r.author}, {t.reviews.source}
+                {r.author}, {t.reviews.source}, {r.date}
               </figcaption>
             </figure>
           ))
         }
       </div>
+      <figure class="founders">
+        <blockquote>
+          <p>{t.reviews.founders.quote}</p>
+        </blockquote>
+        <figcaption>
+          {t.reviews.founders.sign} · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -203,7 +207,7 @@ const jsonLd = {
       <div>
         <h2 id="cta-title">{t.cta.h2}</h2>
         <p>{t.cta.text}</p>
-        <StoreBadges />
+        <StoreBadges placement="cta" lang={lang} />
       </div>
       <figure class="qr">
         <img src={`/img/qr-${lang}.svg`} alt="" width="160" height="160" loading="lazy" />
@@ -224,6 +228,14 @@ const jsonLd = {
     text-wrap: balance;
   }
 
+  h3 {
+    margin: var(--s-12) 0 var(--s-3);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.15;
+  }
+
   section p {
     color: var(--c-ink-dim);
     font-size: 18px;
@@ -234,76 +246,100 @@ const jsonLd = {
     padding-block: clamp(64px, 9vw, 120px);
   }
 
-  .narrow,
-  .split-copy {
-    max-width: 34rem;
+  /* Le tableau a palettes, en bandeau sous le menu */
+  .board-band {
+    background: linear-gradient(180deg, #0b1526, #070e1b);
+    border-bottom: 1px solid var(--c-line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
   }
 
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: center;
+  .board-band > .wrap {
+    padding-block: clamp(16px, 2.2vw, 28px);
   }
 
-  .split.reverse {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-  }
-
-  .split.reverse .split-copy {
-    order: 2;
-  }
-
-  .split.reverse .globe {
-    justify-self: center;
-  }
-
-  /* Heros */
+  /* Heros : le texte et la vraie page scan. Un seul halo, discret. */
   .hero {
     position: relative;
     overflow: hidden;
     background:
-      radial-gradient(120% 70% at 75% 0%, rgba(23, 59, 107, 0.55), transparent 60%),
-      linear-gradient(180deg, #050a15, #050a15);
+      radial-gradient(70% 60% at 78% 10%, rgba(23, 59, 107, 0.32), transparent 70%),
+      #050a15;
     border-bottom: 1px solid var(--c-line);
   }
 
   .hero .wrap {
-    padding-block: clamp(32px, 4vw, 56px) clamp(48px, 6vw, 80px);
+    padding-block: clamp(32px, 4vw, 64px) clamp(48px, 6vw, 88px);
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    grid-template-areas:
-      'copy demo'
-      'steps steps';
-    column-gap: clamp(32px, 5vw, 64px);
-    row-gap: var(--s-8);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    column-gap: clamp(32px, 5vw, 72px);
+    row-gap: var(--s-10);
     align-items: center;
   }
 
-  /* Le texte part du haut (et non du centre de la demo) : titre et boutons restent au
-     premier ecran meme sur un portable peu haut, sous le tableau. */
-  .hero-copy {
-    grid-area: copy;
-    align-self: start;
-    padding-top: clamp(0px, 2.5vw, 40px);
+  h1 {
+    margin: 0 0 var(--s-6);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(40px, min(6.4vw, 9.5svh), 76px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
-  .hero-demo {
-    grid-area: demo;
+  .lead {
+    margin: 0 0 var(--s-6);
+    max-width: 34rem;
+    font-size: clamp(17px, 1.5vw, 20px);
   }
 
-  /* Les trois gestes, en bandeau sous le heros : celui en cours s'allume pendant la demo */
+  .rating,
+  .reviews-rating {
+    margin: var(--s-4) 0 0;
+    font-size: 15px;
+    color: var(--c-ink-dim);
+  }
+
+  .rating-count {
+    color: var(--c-ink-faint);
+  }
+
+  .stars {
+    position: relative;
+    display: inline-block;
+    color: rgba(255, 209, 102, 0.28);
+    letter-spacing: 2px;
+    margin-right: 6px;
+  }
+
+  .stars-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #ffd166;
+  }
+
+  /* Essai du scan */
+  .try-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  .try-copy {
+    max-width: 32rem;
+  }
+
   .hero-steps {
-    grid-area: steps;
     list-style: none;
-    margin: 0;
+    margin: var(--s-6) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-3);
+    gap: var(--s-2);
   }
 
   .hero-steps li {
@@ -371,158 +407,107 @@ const jsonLd = {
     color: var(--c-ink-dim);
   }
 
-  h1 {
-    margin: 0 0 var(--s-6);
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-size: clamp(40px, min(6.4vw, 9.5svh), 72px);
-    line-height: 1;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-
-  .lead {
-    margin: 0 0 var(--s-6);
-    max-width: 34rem;
-    font-size: clamp(17px, 1.5vw, 20px);
-  }
-
-  /* Le tableau a palettes, en bandeau sous le menu */
-  .board-band {
-    background: linear-gradient(180deg, #0b1526, #070e1b);
-    border-bottom: 1px solid var(--c-line);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-  }
-
-  .board-band > .wrap {
-    padding-block: clamp(16px, 2.2vw, 28px);
-  }
-
-  .rating {
-    margin: var(--s-4) 0 0;
-    font-size: 15px;
-    color: var(--c-ink-dim);
-  }
-
-  .stars {
-    position: relative;
-    display: inline-block;
-    color: rgba(255, 209, 102, 0.28);
-    letter-spacing: 2px;
-    margin-right: 6px;
-  }
-
-  .stars-fill {
-    position: absolute;
-    inset: 0 auto 0 0;
-    overflow: hidden;
-    white-space: nowrap;
-    color: #ffd166;
-  }
-
-  /* Collection */
+  /* Collection : la seule section qui prend toute la largeur, sur un fond plus clair */
   .collection {
-    background: linear-gradient(180deg, transparent, rgba(10, 20, 38, 0.7) 30%, rgba(10, 20, 38, 0.7) 70%, transparent);
+    background: #0b1424;
+    border-block: 1px solid var(--c-line);
   }
 
-  .collection .split-copy p:last-child {
+  .collection > .wrap {
+    max-width: none;
+    padding-inline: clamp(20px, 5vw, 80px);
+  }
+
+  .collection-head {
+    max-width: 44rem;
+  }
+
+  .collection-head p:last-child {
     color: var(--c-rarity-event);
   }
 
-  /* Progression */
-  .levels {
+  .collection-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+    margin-top: var(--s-8);
+  }
+
+  /* Missions, niveaux, clans */
+  .airport-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .airport-copy {
+    max-width: 36rem;
+  }
+
+  .airport-grid :global(.phone-shot) {
+    position: sticky;
+    top: 96px;
+  }
+
+  .unlocks {
     list-style: none;
-    margin: var(--s-12) 0 var(--s-6);
+    margin: var(--s-6) 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    position: relative;
-  }
-
-  .levels::before {
-    content: '';
-    position: absolute;
-    left: 5%;
-    right: 5%;
-    top: 21px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--c-brand), rgba(56, 182, 255, 0.15));
-  }
-
-  .levels li {
-    position: relative;
-    display: grid;
-    justify-items: center;
     gap: var(--s-3);
-    text-align: center;
+  }
+
+  .unlocks li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: var(--s-4);
+    align-items: center;
   }
 
   .lvl {
-    position: relative;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
     border-radius: 50%;
     background: var(--c-night);
-    border: 1px solid var(--c-line-strong);
+    border: 1px solid var(--c-brand);
     font-family: var(--f-display);
     font-weight: 700;
-    color: var(--c-ink-dim);
-  }
-
-  .unlock .lvl {
-    border-color: var(--c-brand);
     color: var(--c-ink);
-    box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.12);
   }
 
   .what {
-    font-size: 14px;
-    line-height: 1.3;
+    font-size: 17px;
     color: var(--c-ink);
-    max-width: 11ch;
   }
 
-  .weekly {
+  /* Avis : des phrases de joueurs, puis le mot des fondateurs */
+  .reviews-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-8);
+  }
+
+  .reviews-rating {
     margin: 0;
   }
 
-  /* Fonctionnalites : une liste, pas des cartes */
-  .feature-list {
-    margin: var(--s-8) 0 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-8) var(--s-8);
-  }
-
-  .feature-list > div {
-    border-top: 1px solid var(--c-line);
-    padding-top: var(--s-4);
-  }
-
-  .feature-list dt {
-    font-family: var(--f-display);
-    font-weight: 700;
-    font-size: 19px;
-    margin-bottom: var(--s-2);
-  }
-
-  .feature-list dd {
-    margin: 0;
-    color: var(--c-ink-dim);
-  }
-
-  /* Avis */
   .quotes {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1.3fr 1fr 1fr;
     gap: var(--s-8);
-    margin-top: var(--s-6);
+    margin-top: var(--s-8);
   }
 
   .quotes figure {
     margin: 0;
+    border-top: 1px solid var(--c-line);
+    padding-top: var(--s-4);
   }
 
   .quotes blockquote {
@@ -531,22 +516,49 @@ const jsonLd = {
 
   .quotes blockquote p {
     margin: 0 0 var(--s-3);
-    font-family: var(--f-display);
-    font-weight: 700;
-    font-size: clamp(24px, 3vw, 34px);
-    line-height: 1.2;
+    font-size: 18px;
+    line-height: 1.55;
     color: var(--c-ink);
   }
 
-  .quotes figcaption {
+  .quotes figure:first-child blockquote p {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(20px, 2vw, 24px);
+    line-height: 1.35;
+  }
+
+  .quotes figcaption,
+  .founders figcaption {
     color: var(--c-ink-faint);
     font-size: 15px;
+  }
+
+  .founders {
+    margin: var(--s-16) 0 0;
+    max-width: 44rem;
+    padding-left: var(--s-6);
+    border-left: 3px solid var(--c-brand);
+  }
+
+  .founders blockquote {
+    margin: 0 0 var(--s-3);
+  }
+
+  .founders blockquote p {
+    margin: 0;
+    font-size: 19px;
+    color: var(--c-ink);
+  }
+
+  .founders a {
+    color: var(--c-ink-dim);
   }
 
   /* Business Class : la seule touche doree de la page */
   .business {
     background:
-      radial-gradient(80% 120% at 100% 0%, rgba(230, 197, 106, 0.12), transparent 60%),
+      radial-gradient(80% 120% at 100% 0%, rgba(230, 197, 106, 0.1), transparent 60%),
       #0b0d12;
     border-block: 1px solid rgba(230, 197, 106, 0.25);
   }
@@ -658,26 +670,22 @@ const jsonLd = {
     color: var(--c-ink-faint);
   }
 
+  /* Le QR code n'a de sens que sur ordinateur */
+  :global(html[data-os]) .qr {
+    display: none;
+  }
+
   @media (max-width: 960px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        'copy'
-        'demo'
-        'steps';
-      row-gap: var(--s-8);
-    }
-
-    .hero-steps {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s-2);
-      max-width: 34rem;
-    }
-
-    .split,
-    .split.reverse,
+    .hero-grid,
+    .try-grid,
+    .collection-grid,
+    .airport-grid,
     .cta-inner {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .airport-grid :global(.phone-shot) {
+      position: static;
     }
 
     .business-inner {
@@ -690,12 +698,8 @@ const jsonLd = {
       row-gap: var(--s-8);
     }
 
-    .split.reverse .split-copy {
-      order: 0;
-    }
-
-    .feature-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .quotes {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .qr {
@@ -703,55 +707,24 @@ const jsonLd = {
     }
   }
 
-  @media (max-width: 720px) {
-    .quotes {
-      grid-template-columns: minmax(0, 1fr);
+  /* Telephone : le compteur plus fin, pour que le titre et le bouton tiennent
+     au premier ecran. */
+  @media (max-width: 600px) {
+    .board-band > .wrap {
+      padding-block: 10px;
     }
 
-    .levels {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s-3);
+    .board-band :global(.board) {
+      --flap: 40px;
+      gap: var(--s-2) var(--s-4);
     }
 
-    .levels::before {
-      left: 21px;
-      right: auto;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      height: auto;
-      background: linear-gradient(180deg, var(--c-brand), rgba(56, 182, 255, 0.15));
+    .board-band :global(.board .l1) {
+      font-size: 17px;
     }
 
-    .levels li {
-      grid-template-columns: 44px 1fr;
-      justify-items: start;
-      align-items: center;
-      text-align: left;
-    }
-
-    .levels li:not(.unlock) {
-      display: none;
-    }
-
-    .levels li:first-child,
-    .levels li:last-child {
-      display: grid;
-    }
-
-    /* Les niveaux 6 a 9 sont masques sur mobile : un espace marque le saut. */
-    .levels li:last-child {
-      margin-top: var(--s-6);
-    }
-
-    .what {
-      max-width: none;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .feature-list {
-      grid-template-columns: minmax(0, 1fr);
+    .hero .wrap {
+      padding-top: var(--s-6);
     }
   }
 </style>

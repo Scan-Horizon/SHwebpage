@@ -52,14 +52,24 @@ const fullTitle = `${title} | ScanHorizon`;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://scan-horizon.com/Fav2.jpg" />
+    <meta property="og:image" content={`https://scan-horizon.com/og-${lang}.jpg`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={lang === 'fr' ? "Cartes d'avions de l'app ScanHorizon : Rafale, A300-600, Super Puma" : 'ScanHorizon aircraft cards: Rafale, A300-600, Super Puma'} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       // Vision nocturne : appliquee avant l'affichage pour eviter un flash.
       try {
         if (localStorage.getItem('sh-nvg') === '1') document.documentElement.classList.add('nvg');
       } catch (e) {}
+      // Telephone : un seul badge de store, celui du telephone (StoreBadges).
+      (function () {
+        var ua = navigator.userAgent || '';
+        var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (ios) document.documentElement.dataset.os = 'ios';
+        else if (/Android/i.test(ua)) document.documentElement.dataset.os = 'android';
+      })();
     </script>
     <slot name="head" />
   </head>

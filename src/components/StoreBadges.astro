@@ -1,16 +1,23 @@
 ---
 // Badges officiels des stores (memes visuels que l'ancien site).
-import { STORE_LINKS } from '../data/site';
+// Sur telephone, seul le store du telephone s'affiche (classe posee sur <html>
+// par BaseLayout avant l'affichage, sans saut de mise en page), avec un lien
+// discret vers l'autre store. Sur ordinateur, les deux badges.
+// Chaque lien porte le code de campagne de son emplacement (voir storeLink).
+import { storeLink, type Lang, type StorePlacement } from '../data/site';
 
 interface Props {
   size?: 'large' | 'small';
+  placement: StorePlacement;
+  lang?: Lang;
 }
 
-const { size = 'large' } = Astro.props;
+const { size = 'large', placement, lang = 'fr' } = Astro.props;
+const fr = lang === 'fr';
 ---
 
 <div class:list={['badges', size]}>
-  <a class="badge" href={STORE_LINKS.ios} rel="noopener" aria-label="Download on the App Store">
+  <a class="badge ios" href={storeLink('ios', placement)} rel="noopener" aria-label="Download on the App Store">
     <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
       <path
         fill="currentColor"
@@ -19,7 +26,7 @@ const { size = 'large' } = Astro.props;
     </svg>
     <span class="copy"><span class="small-line">Download on the</span><span class="big-line">App Store</span></span>
   </a>
-  <a class="badge" href={STORE_LINKS.android} rel="noopener" aria-label="Get it on Google Play">
+  <a class="badge android" href={storeLink('android', placement)} rel="noopener" aria-label="Get it on Google Play">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
       <path fill="#34A853" d="M11.7 8.8c-.87.93-1.37 2.28-1.37 3.99v38.42c0 1.7.5 3.06 1.37 3.99L37.24 32 11.7 8.8z"></path>
       <path fill="#4285F4" d="M11.7 8.8 43.16 26.8 37.24 32 11.7 8.8z"></path>
@@ -28,6 +35,10 @@ const { size = 'large' } = Astro.props;
     </svg>
     <span class="copy"><span class="small-line upper">Get it on</span><span class="big-line">Google Play</span></span>
   </a>
+  <p class="other">
+    <a class="to-android" href={storeLink('android', placement)} rel="noopener">{fr ? 'Aussi sur Android' : 'Also on Android'}</a>
+    <a class="to-ios" href={storeLink('ios', placement)} rel="noopener">{fr ? 'Aussi sur iPhone' : 'Also on iPhone'}</a>
+  </p>
 </div>
 
 <style>
@@ -95,6 +106,32 @@ const { size = 'large' } = Astro.props;
 
   .small .big-line {
     font-size: 18px;
+  }
+
+  /* Telephone reconnu : le bon store seul, l'autre en lien discret. */
+  .other {
+    display: none;
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .other a {
+    display: none;
+    color: var(--c-ink-dim);
+    text-underline-offset: 3px;
+  }
+
+  :global(html[data-os='ios']) .badge.android,
+  :global(html[data-os='android']) .badge.ios {
+    display: none;
+  }
+
+  :global(html[data-os='ios']) .other,
+  :global(html[data-os='android']) .other,
+  :global(html[data-os='ios']) .other .to-android,
+  :global(html[data-os='android']) .other .to-ios {
+    display: block;
   }
 
   @media (max-width: 420px) {

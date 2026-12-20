@@ -41,14 +41,30 @@ L'app et l'e-mail de suppression de compte pointent vers `scan-horizon.com/#priv
 
 ## Accueil
 
-- **Démo du scanner** (haut de page, `SkyScope`) : le ciel au-dessus du visiteur dessiné comme un instrument (rose des vents, cercles d'élévation), traversé par des avions vus du dessous avec leurs traînées. Le viseur suit la souris et s'accroche aux avions ; un clic ou un toucher scanne l'avion : les animations de l'app se jouent (`load.webp` puis `caught.webp`) et la carte de cet avion apparaît (A320 Commun, 747 Fréquent, Super Puma Rare, A300 Épique, Rafale Légendaire). Les silhouettes sont dessinées pour le site, dans le composant. Les étapes Vise, Scanne, Collectionne s'allument au fil de la démo.
-- **Compteur en direct** : lit `/api/stats/scans-count` du service Railway `diffusion` (cache serveur de 5 minutes). Il essaie d'abord Railway en direct, puis des relais publics si le navigateur refuse l'appel. Pour supprimer les relais : ajouter `https://scan-horizon.com` à la variable `CORS_ALLOWED_ORIGINS` du service `diffusion` (liste séparée par des virgules). En cas d'échec, il garde la dernière valeur connue.
-- **Cartes du carrousel** : `src/data/home.ts`. Une carte par rareté, plus une carte Événement en silhouette, sans aucun indice sur la façon de l'obtenir.
+Sept sections, dans l'ordre où un visiteur sur téléphone les voit :
+
+1. **Compteur en direct** (`FlapBoard`) : lit `/api/stats/scans-count` du service Railway `diffusion` (cache serveur de 5 minutes). Le chiffre en direct a 1,2 s pour arriver ; sinon les palettes tombent sur le dernier chiffre connu (cache du navigateur ou valeur lue à la mise en ligne), pour ne pas montrer un ancien chiffre qui saute ensuite. Il essaie d'abord Railway en direct, puis des relais publics si le navigateur refuse l'appel. Pour supprimer les relais : ajouter `https://scan-horizon.com` à la variable `CORS_ALLOWED_ORIGINS` du service `diffusion`. Plus fin sur téléphone.
+2. **Héros** : titre, bouton du store, note App Store, et la **vraie page scan** de l'app (`PhoneShot`, voir « Captures de l'app »).
+3. **Essaie le scan** (`SkyScope`) : le ciel dessiné comme un instrument, traversé par des avions vus du dessous. Un clic ou un toucher scanne l'avion : les animations de l'app se jouent (`load.webp` puis `caught.webp`) et sa carte apparaît (A320 Commun, 747 Fréquent, A300 Rare, Super Puma Épique, Rafale Légendaire, raretés du catalogue du backend). Les étapes Vise, Scanne, Collectionne s'allument au fil de la démo.
+4. **Collection**, seule section pleine largeur : carrousel 3D (`CardCarousel`, cartes dans `src/data/home.ts`, une par rareté plus une carte Événement en silhouette, sans aucun indice) et le vrai Hangar. Chiffres tirés de `ScanHorizon_Backend/data` (998 cartes, 1 757 compagnies, le 17/12/2026) : « près de 1 000 modèles », « plus de 1 700 compagnies ».
+5. **Joue avec ton aéroport** : missions, niveaux qui débloquent un outil, clans et globe (`Globe`, comme l'onglet Explorer, illustration et non données en direct), avec la vraie Tour.
+6. **Avis** : 3 vrais avis App Store recopiés tels quels (auteur, date), traduits sur la page anglaise, et le mot des fondateurs.
+7. **Business Class** (`BusinessCard`, la carte de l'app refaite en HTML) puis **Télécharger** (QR code sur ordinateur seulement).
+
+Sur téléphone, un seul badge de store s'affiche, celui du téléphone, avec un lien discret vers l'autre (`StoreBadges`, classe `data-os` posée sur `<html>` par `BaseLayout`).
+
 - **Vision nocturne** : un filtre CSS sur toute la page (`src/styles/global.css`), mémorisé dans le navigateur.
-- **Globe** : comme l'onglet Explorer de l'app (mêmes couleurs, pastilles d'aéroports, avions sur leurs routes). Il se fait tourner à la souris, au doigt ou aux flèches, et ne se charge qu'à l'approche de la section. Les aéroports affichés sont une illustration, pas des données en direct.
-- **Carte Business Class** : la carte de l'app (`business_class_card.dart`, couleurs `BusinessCardPalette.gold`), refaite en HTML. Elle s'incline avec la souris et se retourne pour montrer les avantages.
 - **Animations** : si le système demande moins d'animations, la démo passe directement à la carte, le globe ne tourne plus tout seul et le carrousel reste immobile.
-- **Lien à partager** : `scan-horizon.com/fr/telecharger/` (ou `/en/download/`) ouvre directement le bon store sur téléphone. C'est aussi la cible des QR codes.
+- **Lien à partager** : `scan-horizon.com/fr/telecharger/` (ou `/en/download/`) ouvre directement le bon store sur téléphone. C'est aussi la cible des QR codes, que l'app reconnaît (easter eggs « Bravo » et « Défi Airbus ») : ne pas changer leur contenu.
+
+## Mesure
+
+- **Visites** : Cloudflare Web Analytics, activé dans Cloudflare (projet `scanhorizon-site`, onglet Metrics), sans cookie.
+- **Installations par bouton** : chaque lien de store porte un code de campagne (`storeLink` dans `src/data/site.ts`) : `utm_campaign=<emplacement>` pour Google Play (Play Console, rapports de fiche, source UTM), `ct=site_<emplacement>` pour l'App Store (App Store Connect, Acquisition, Campaigns) dès que `APP_STORE_PROVIDER_TOKEN` est rempli. Emplacements : `hero`, `cta`, `footer`, `download`. Ne jamais les renommer.
+
+## Captures de l'app
+
+Les écrans de l'app du site (`public/img/app/<nom>-<langue>-<largeur>.webp`) ne sont ni des maquettes ni des photos : ils sont rendus avec le code de l'app, par le test `test/site_captures/site_captures_test.dart` du dépôt `ScanHorizon_Frontend` (workflow « Site captures », qui remet les PNG sur la branche de sa PR). Seule l'image de la caméra est une photo. Pour les refaire après un changement de l'app : relancer ce workflow, puis `python3 scripts/import-app-captures.py <dossier des PNG>`.
 
 ## Règles
 

@@ -4,7 +4,7 @@
 // soit une perspective CSS de 1000 px. Glisser = pivoter, toucher = retourner.
 // Le verso reprend la grille « Operateurs » du Hangar de l'app, avec des compagnies
 // inventees pour le site (src/data/operators.ts).
-import { CARDS } from '../../data/home';
+import { CARDS, cardImg } from '../../data/home';
 import { CARD_OPERATORS, OPERATORS } from '../../data/operators';
 import { HOME } from '../../data/home';
 import type { Lang } from '../../data/site';
@@ -18,6 +18,7 @@ const t = HOME[lang].collection;
 const items = [
   ...CARDS.map((c) => ({
     ...c,
+    img: cardImg(c.key, lang),
     label: t.rarities[c.key],
     event: false,
     operators: (CARD_OPERATORS[c.key] || []).map((k) => OPERATORS[k]),
@@ -47,7 +48,7 @@ const startIndex = 2;
                     <span class="event-name">{item.label}</span>
                   </div>
                 ) : (
-                  <img src={item.img} alt={`${item.label} : ${item.aircraft}`} width="812" height="1108" loading="lazy" decoding="async" draggable="false" />
+                  <img src={item.img} alt={`${item.label} : ${item.aircraft}`} width="560" height="770" loading="lazy" decoding="async" draggable="false" />
                 )}
                 <div class="holo" />
                 <div class="glare" />

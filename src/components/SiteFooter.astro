@@ -5,7 +5,7 @@ import {
   CONTACT_EMAIL,
   LEGAL_ORDER,
   LEGAL_PAGES,
-  STORE_LINKS,
+  storeLink,
   UI,
   legalPath,
   type Lang,
@@ -33,8 +33,8 @@ const year = 2026;
     <nav class="col" aria-labelledby="footer-app">
       <h2 id="footer-app" class="col-title">{t.footerApp}</h2>
       <ul>
-        <li><a href={STORE_LINKS.ios} rel="noopener">App Store</a></li>
-        <li><a href={STORE_LINKS.android} rel="noopener">Google Play</a></li>
+        <li><a href={storeLink('ios', 'footer')} rel="noopener">App Store</a></li>
+        <li><a href={storeLink('android', 'footer')} rel="noopener">Google Play</a></li>
         <li>
           <a href={helpPath(lang)} aria-current={current === helpPath(lang) ? 'page' : undefined}>{HOME[lang].nav.help}</a>
         </li>
